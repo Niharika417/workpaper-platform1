@@ -1,0 +1,30 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+  background: #f5f5f5;
+}
+
+/* Table row hover */
+.workpaper-row:hover > td { background: #f8faff !important; }
+
+/* Remove bottom border on last table row */
+.ant-table-tbody > tr:last-child > td { border-bottom: none; }
+
+/* Collapse — clean borders */
+.ant-collapse-item { border-bottom: none !important; }
+.ant-collapse-content { border-top: 1px solid #f0f0f0 !important; }
+
+/* InputNumber right-align */
+.ant-input-number-input { text-align: right; }
+
+/* Remove focus ring from table cell inputs */
+.ant-table-cell input:focus { outline: none; box-shadow: none; }
+
+/* Ant Design menu — allow multi-line labels */
+.ant-menu-item { height: auto !important; line-height: 1.4 !important; }
+
+/* Spin tip fix for AntD v5 */
+.ant-spin-nested-loading > div > .ant-spin .ant-spin-text { top: 60%; }

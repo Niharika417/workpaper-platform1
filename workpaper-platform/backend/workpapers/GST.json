@@ -1,0 +1,67 @@
+{
+  "_id": "GST",
+  "label": "GST Return Workpaper",
+  "type": "object",
+  "metadata": {
+    "version": "1.0",
+    "period": "2024-Q4",
+    "entity": "ACME Corp"
+  },
+  "data": [
+    {
+      "_id": "GST.0",
+      "type": "object",
+      "label": "GST Collections",
+      "data": [
+        {
+          "_id": "GST.0.D.0",
+          "type": "float",
+          "label": "Total Taxable Sales",
+          "value": 550000.0,
+          "cellmap": "C5"
+        },
+        {
+          "_id": "GST.0.D.1",
+          "type": "float",
+          "label": "GST Collected (10%)",
+          "value": 55000.0,
+          "cellmap": "C6"
+        }
+      ]
+    },
+    {
+      "_id": "GST.1",
+      "type": "object",
+      "label": "Input Tax Credits",
+      "data": [
+        {
+          "_id": "GST.1.D.0",
+          "type": "table",
+          "label": "ITC Claims",
+          "default_row_count": 2,
+          "columns": [
+            { "key": "date", "title": "Date", "dataType": "string", "width": 120 },
+            { "key": "supplier", "title": "Supplier", "dataType": "string" },
+            { "key": "abn", "title": "ABN", "dataType": "string", "width": 150 },
+            { "key": "amount", "title": "Amount ($)", "dataType": "float", "width": 130, "align": "right" },
+            { "key": "gst", "title": "GST ($)", "dataType": "float", "width": 110, "align": "right" }
+          ],
+          "value": [
+            { "key": "r1", "date": "2024-10-15", "supplier": "Office Supplies Co", "abn": "12 345 678 901", "amount": 2200.0, "gst": 200.0 },
+            { "key": "r2", "date": "2024-11-20", "supplier": "Tech Solutions Pty", "abn": "98 765 432 109", "amount": 11000.0, "gst": 1000.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "GST.2",
+      "type": "balanceCard",
+      "label": "GST Position",
+      "value": {
+        "bankBalance": 55000.0,
+        "bookBalance": 1200.0,
+        "difference": 53800.0
+      }
+    }
+  ]
+}

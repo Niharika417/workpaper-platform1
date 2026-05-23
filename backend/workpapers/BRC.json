@@ -1,0 +1,125 @@
+{
+  "_id": "BRC",
+  "label": "Bank Reconciliation Checklist",
+  "type": "object",
+  "metadata": {
+    "version": "1.0",
+    "period": "2024-Q4",
+    "entity": "ACME Corp"
+  },
+  "data": [
+    {
+      "_id": "BRC.0",
+      "type": "object",
+      "label": "Opening Balances",
+      "data": [
+        {
+          "_id": "BRC.0.D.0",
+          "type": "object",
+          "label": "Cash at Bank",
+          "data": [
+            {
+              "_id": "BRC.0.D.0.D.0",
+              "type": "float",
+              "label": "Opening Balance per Bank Statement",
+              "value": 125000.0,
+              "cellmap": "D10"
+            },
+            {
+              "_id": "BRC.0.D.0.D.1",
+              "type": "float",
+              "label": "Opening Balance per Books",
+              "value": 124500.0,
+              "cellmap": "D11"
+            },
+            {
+              "_id": "BRC.0.D.0.D.2",
+              "type": "string",
+              "label": "Reconciling Note",
+              "value": "Timing difference on cheque #4421",
+              "cellmap": "E11"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "BRC.1",
+      "type": "object",
+      "label": "Deposits in Transit",
+      "data": [
+        {
+          "_id": "BRC.1.D.0",
+          "type": "table",
+          "label": "Outstanding Deposits",
+          "default_row_count": 3,
+          "columns": [
+            { "key": "date", "title": "Date", "dataType": "string", "width": 120 },
+            { "key": "reference", "title": "Reference", "dataType": "string", "width": 120 },
+            { "key": "description", "title": "Description", "dataType": "string" },
+            { "key": "amount", "title": "Amount ($)", "dataType": "float", "width": 130, "align": "right" }
+          ],
+          "value": [
+            { "key": "r1", "date": "2024-12-28", "reference": "DEP-001", "description": "Customer payment ABC Ltd", "amount": 15200.0 },
+            { "key": "r2", "date": "2024-12-30", "reference": "DEP-002", "description": "Customer payment XYZ Inc", "amount": 8750.0 },
+            { "key": "r3", "date": "2024-12-31", "reference": "DEP-003", "description": "Online transfer", "amount": 3000.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "BRC.2",
+      "type": "object",
+      "label": "Outstanding Payments",
+      "data": [
+        {
+          "_id": "BRC.2.D.0",
+          "type": "table",
+          "label": "Less Outstanding Payments",
+          "default_row_count": 3,
+          "columns": [
+            { "key": "date", "title": "Date", "dataType": "string", "width": 120 },
+            { "key": "reference", "title": "Reference", "dataType": "string", "width": 120 },
+            { "key": "description", "title": "Description", "dataType": "string" },
+            { "key": "amount", "title": "Amount ($)", "dataType": "float", "width": 130, "align": "right" }
+          ],
+          "value": [
+            { "key": "r1", "date": "2024-12-29", "reference": "CHQ-4422", "description": "Supplier payment Alpha", "amount": -5400.0 },
+            { "key": "r2", "date": "2024-12-30", "reference": "CHQ-4423", "description": "Rent Dec 2024", "amount": -12000.0 }
+          ]
+        }
+      ]
+    },
+    {
+      "_id": "BRC.3",
+      "type": "balanceCard",
+      "label": "Reconciliation Summary",
+      "value": {
+        "bankBalance": 134200.0,
+        "bookBalance": 133950.5,
+        "difference": 249.5
+      }
+    },
+    {
+      "_id": "BRC.4",
+      "type": "object",
+      "label": "Manual Journals",
+      "data": [
+        {
+          "_id": "BRC.4.D.0",
+          "type": "manualJournal",
+          "label": "Adjustment Journal #1",
+          "value": {
+            "date": "2024-12-31",
+            "reference": "MJ-001",
+            "description": "Bank charges not in books",
+            "lines": [
+              { "account": "6100 - Bank Charges", "debit": 249.5, "credit": 0 },
+              { "account": "1020 - Cash at Bank", "debit": 0, "credit": 249.5 }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

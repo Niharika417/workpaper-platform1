@@ -1,0 +1,19 @@
+{
+  "name": "workpaper-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Dynamic Workpaper Platform — metadata-driven workpaper rendering system",
+  "scripts": {
+    "install:all": "npm run install:backend && npm run install:frontend",
+    "install:backend": "cd backend && npm install",
+    "install:frontend": "cd frontend && npm install",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "dev:backend": "cd backend && npm run dev",
+    "build:frontend": "cd frontend && npm run build"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ]
+}

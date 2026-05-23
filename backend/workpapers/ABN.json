@@ -1,0 +1,71 @@
+{
+  "_id": "ABN",
+  "label": "ABN Withholding Workpaper",
+  "type": "object",
+  "metadata": {
+    "version": "1.0",
+    "period": "2024-Q4",
+    "entity": "ACME Corp"
+  },
+  "data": [
+    {
+      "_id": "ABN.0",
+      "type": "object",
+      "label": "ABN Withholding Summary",
+      "data": [
+        {
+          "_id": "ABN.0.D.0",
+          "type": "float",
+          "label": "Total Payments Subject to WHT",
+          "value": 85000.0,
+          "cellmap": "B3"
+        },
+        {
+          "_id": "ABN.0.D.1",
+          "type": "float",
+          "label": "WHT Rate Applied (%)",
+          "value": 47.0,
+          "cellmap": "B4"
+        },
+        {
+          "_id": "ABN.0.D.2",
+          "type": "float",
+          "label": "Total WHT Withheld",
+          "value": 39950.0,
+          "cellmap": "B5"
+        },
+        {
+          "_id": "ABN.0.D.3",
+          "type": "string",
+          "label": "Withholding Reason",
+          "value": "Supplier failed to quote ABN on invoice",
+          "cellmap": "C5"
+        }
+      ]
+    },
+    {
+      "_id": "ABN.1",
+      "type": "object",
+      "label": "Affected Suppliers",
+      "data": [
+        {
+          "_id": "ABN.1.D.0",
+          "type": "table",
+          "label": "Suppliers Without ABN",
+          "default_row_count": 2,
+          "columns": [
+            { "key": "supplier", "title": "Supplier", "dataType": "string" },
+            { "key": "invoice", "title": "Invoice", "dataType": "string", "width": 110 },
+            { "key": "date", "title": "Date", "dataType": "string", "width": 110 },
+            { "key": "gross", "title": "Gross ($)", "dataType": "float", "width": 120, "align": "right" },
+            { "key": "withheld", "title": "Withheld ($)", "dataType": "float", "width": 130, "align": "right" }
+          ],
+          "value": [
+            { "key": "r1", "supplier": "Unknown Contractor A", "invoice": "INV-5521", "date": "2024-11-05", "gross": 45000.0, "withheld": 21150.0 },
+            { "key": "r2", "supplier": "Freelancer B", "invoice": "INV-8834", "date": "2024-12-10", "gross": 40000.0, "withheld": 18800.0 }
+          ]
+        }
+      ]
+    }
+  ]
+}
